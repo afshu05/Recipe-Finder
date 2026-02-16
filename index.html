@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indian Style Recipe Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta&family=Satisfy&family=Material+Icons" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" role="main">
+    <header>
+      <h1>Recipe Finder</h1>
+      <p>Discover delicious recipes from Indian cuisine.</p>
+    </header>
+    <main>
+      <section class="search-container" aria-label="Recipe search">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search for a recipe or ingredient" 
+          aria-label="Search for a recipe or ingredient"
+          autocomplete="off"
+        />
+        <button id="searchButton" aria-label="Search recipes">
+          <span class="material-icons" aria-hidden="true">search</span>
+          Search
+        </button>
+      </section>
+      <section id="recipeResults" class="results-container" aria-live="polite" aria-atomic="true">
+        <p class="placeholder">Start by searching for a recipe above!</p>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <p>&copy; 2025 Recipe Finder. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* Root color palette inspired by Indian tradition */
+:root {
+  --maroon: #800000;
+  --saffron: #ff9933;
+  --gold: #d4af37;
+  --teal: #008080;
+  --dark-bg: #2c1212;
+  --light-bg: #fff8f0;
+  --card-bg: rgba(255 255 255 / 0.85);
+  --shadow: rgba(0,0,0,0.15);
+  --font-main: 'Mukta', sans-serif;
+  --font-decor: 'Satisfy', cursive;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: linear-gradient(135deg, var(--maroon) 0%, var(--saffron) 50%, var(--teal) 100%);
+  color: var(--dark-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Container for app */
+.app {
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex: 1 0 auto;
+  backdrop-filter: saturate(180%) blur(12px);
+  background: var(--light-bg);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px var(--shadow);
+  padding: 24px 32px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+header h1 {
+  font-family: var(--font-decor);
+  font-size: 4rem;
+  color: var(--maroon);
+  margin: 0;
+  letter-spacing: 0.1em;
+  text-shadow:
+    2px 2px 4px rgba(0,0,0,0.15),
+    0 0 10px var(--saffron);
+}
+header p {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--teal);
+  margin-top: 8px;
+}
+
+/* Search container */
+.search-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+/* Search input */
+#searchInput {
+  width: 320px;
+  font-size: 1.1rem;
+  padding: 14px 20px;
+  border-radius: 32px;
+  border: 2px solid var(--maroon);
+  outline-offset: 2px;
+  transition: 0.3s border-color ease;
+  font-weight: 600;
+  color: var(--maroon);
+}
+#searchInput::placeholder {
+  color: var(--saffron);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+#searchInput:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 8px var(--saffron);
+}
+
+/* Search button */
+#searchButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border: none;
+  padding: 14px 36px;
+  border-radius: 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark-bg);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(212,175,55, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background 0.3s ease, transform 0.2s ease;
+  font-family: var(--font-main);
+  user-select: none;
+}
+#searchButton:hover, #searchButton:focus {
+  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(212,175,55, 0.9);
+}
+
+/* Material icons inside button */
+#searchButton .material-icons {
+  font-size: 20px;
+}
+
+/* Results container */
+.results-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+  gap: 32px;
+  justify-items: center;
+}
+.placeholder {
+  grid-column: 1/-1;
+  text-align: center;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--maroon);
+  user-select: none;
+}
+
+/* Recipe card */
+.recipe-card {
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 16px rgba(0,0,0,0.15);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+.recipe-card:hover, .recipe-card:focus-within {
+  transform: translateY(-7px);
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.3);
+  border-color: var(--gold);
+  cursor: pointer;
+  outline: none;
+}
+
+/* Recipe card headings */
+.recipe-card h3 {
+  margin: 0;
+  font-family: var(--font-decor);
+  font-size: 2rem;
+  color: var(--maroon);
+  text-shadow: 0 1px 2px var(--saffron);
+}
+
+/* Ingredients and details */
+.recipe-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #3a3a3a;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+/* External link */
+.recipe-card a {
+  align-self: flex-start;
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+.recipe-card a:hover, .recipe-card a:focus {
+  color: var(--maroon);
+  outline: none;
+}
+.recipe-card a .material-icons {
+  font-size: 18px;
+}
+
+/* Responsive text truncation for instructions */
+.instructions-text {
+  max-height: 6em; /* approx 4 lines */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  color: var(--light-bg);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Small devices font scaling */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 2.8rem;
+  }
+  #searchInput {
+    width: 100%;
+  }
+}
